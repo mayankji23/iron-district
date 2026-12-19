@@ -78,6 +78,7 @@ iron-district/
 ├── site.config.ts              # All business content: contact, programs,
 │                               # pricing, coaches, image paths (sample data)
 ├── .env.example                # Template for FORMSPREE_ENDPOINT (no secrets)
+├── CONTRIBUTING.md             # Forking vs. improving the template
 ├── .gitignore
 ├── eslint.config.mjs
 ├── next.config.ts
@@ -154,6 +155,27 @@ To adapt this template for a real gym:
 5. **Update the SEO fields** in `app/layout.tsx` (title, description,
    keywords) if the business name or city changes; the structured data
    is generated from `site.config.ts`.
+
+## Project status
+
+A finished template / portfolio demo, not a live business site. The
+deployed demo linked above runs with the sample data and sample images;
+this repository intentionally ships without image files, so a fresh
+clone shows missing images until you add your own (see
+[Customization](#customization)). There is no automated test suite —
+`npm run lint` and `npm run build` are the checks, plus clicking through
+the page and lead form locally. In production the lead form needs
+`FORMSPREE_ENDPOINT` set, as described above; without it, submissions
+only land in a local CSV that does not persist on serverless hosts.
+
+Contributions to the template itself are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md). Forking and rebranding it for a real
+gym needs no permission beyond the license below.
+
+## Author
+
+Built by Mayank as a portfolio project and a reusable starting point for
+gym landing pages.
 
 ## License
 
