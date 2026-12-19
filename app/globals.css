@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --background: #101110;
+  --foreground: #e8e7df;
+  --accent: #d4a96b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+::selection {
+  background: var(--accent);
+  color: #101110;
+}
+
+.site-nav {
+  background: rgba(16, 17, 16, 0.92);
+}
+
+.nav-link,
+.button-outline,
+.button-solid {
+  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.button-outline {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.button-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button-solid {
+  background: var(--accent);
+  color: #101110;
+}
+
+.button-solid:hover {
+  background: #ead0a3;
+}
+
+.hero-image {
+  background-position: center 24%;
+  background-size: cover;
+  filter: saturate(0.72) contrast(1.08);
+  transform: scale(1.03);
+  animation: hero-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-shade {
+  background: rgba(5, 6, 5, 0.42);
+}
+
+.eyebrow {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.section-band,
+.results-section {
+  background: #131513;
+}
+
+.program-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  transition: padding 280ms ease, background-color 280ms ease;
+}
+
+.program-row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.program-row:hover {
+  padding-left: 16px;
+  padding-right: 16px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.coach-card {
+  background: #1a1c1a;
+}
+
+.coach-image {
+  filter: grayscale(0.65) saturate(0.7);
+  transition: filter 500ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coach-card:hover .coach-image {
+  filter: grayscale(0.1) saturate(0.95);
+  transform: scale(1.04);
+}
+
+.results-image {
+  filter: grayscale(0.7) saturate(0.72);
+  transition: filter 500ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.results-image:hover {
+  filter: grayscale(0.15) saturate(0.9);
+  transform: scale(1.03);
+}
+
+.arrow-circle {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.group:hover .arrow-circle {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #101110;
+  transform: translateY(3px);
+}
+
+.reveal-up {
+  animation: reveal-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 120ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 240ms;
+}
+
+@keyframes hero-settle {
+  from { transform: scale(1.1); }
+  to { transform: scale(1.03); }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .hero-image {
+    background-position: 62% center;
+  }
+
+  .program-row:hover {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
